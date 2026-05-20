@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Number Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .numbers-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 2rem;
+            min-height: 50px;
+        }
+        .number-ball {
+            width: 50px;
+            height: 50px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+            animation: popIn 0.3s ease-out forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>6 Unique Numbers Generator (1-42)</h1>
+    <button id="generateBtn">Generate Numbers</button>
+    <div class="numbers-container" id="numbersDisplay"></div>
+</div>
+
+<script>
+    document.getElementById('generateBtn').addEventListener('click', function() {
+        const uniqueNumbers = new Set();
+        
+        // Keep generating until we have exactly 6 unique numbers
+        while(uniqueNumbers.size < 6) {
+            const randomNum = Math.floor(Math.random() * 42) + 1;
+            uniqueNumbers.add(randomNum);
+        }
+        
+        // Convert Set to an Array and sort it numerically
+        const sortedNumbers = Array.from(uniqueNumbers).sort((a, b) => a - b);
+        
+        // Display the numbers in the DOM
+        const displayContainer = document.getElementById('numbersDisplay');
+        displayContainer.innerHTML = ''; // Clear previous numbers
+        
+        sortedNumbers.forEach(num => {
+            const ball = document.createElement('div');
+            ball.className = 'number-ball';
+            ball.textContent = num;
+            displayContainer.appendChild(ball);
+        });
+    });
+</script>
+
+</body>
+</html>
